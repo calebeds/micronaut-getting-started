@@ -19,13 +19,13 @@ class HelloWorldControllerTest {
     @Test
     void shouldReturnHelloWorld_whenCallIsMadeToHelloWorldEndpoint() {
         var response = httpClient.toBlocking().retrieve("/hello");
-        assertEquals("Hello world!", response);
+        assertEquals("Hello from service", response);
     }
 
     @Test
     void shouldReturnStatusCode200_whenHelloWorldEndpointIsCalled() {
         var response = httpClient.toBlocking().exchange("/hello", String.class);
         assertEquals(HttpStatus.OK, response.getStatus());
-        assertEquals("Hello world!", response.getBody().get());
+        assertEquals("Hello from service", response.getBody().get());
     }
 }
