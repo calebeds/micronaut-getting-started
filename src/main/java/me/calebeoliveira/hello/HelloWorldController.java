@@ -7,14 +7,14 @@ import io.micronaut.http.annotation.Get;
 @Controller("/hello")
 public class HelloWorldController {
 
-    private final HelloWorldService helloWorldService;
+    private final MyService service;
 
-    public HelloWorldController(final HelloWorldService helloWorldService) {
-        this.helloWorldService = helloWorldService;
+    public HelloWorldController(final MyService service) {
+        this.service = service;
     }
 
     @Get(processes = MediaType.TEXT_PLAIN)
     public String helloWorld() {
-        return helloWorldService.helloFromService();
+        return service.helloFromService();
     }
 }
